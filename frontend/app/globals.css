@@ -1,26 +1,117 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --font-primary: "Vazirmatn", "IRANSansX", Tahoma, Arial, sans-serif;
+
+  --background: #f7f8fc;
+  --surface: #ffffff;
+  --surface-secondary: #f3f5fa;
+
+  --foreground: #20243a;
+  --text-secondary: #697386;
+  --text-muted: #929bad;
+
+  --primary: #3563e9;
+  --primary-hover: #2852d5;
+  --primary-light: #edf2ff;
+
+  --border: #e8ebf2;
+  --border-strong: #dce1eb;
+
+  --success: #16a36a;
+  --success-light: #e9f8f0;
+
+  --warning: #e9a23b;
+  --warning-light: #fff7e8;
+
+  --danger: #e05252;
+  --danger-light: #fff0f0;
+
+  --ai-primary: #8062df;
+  --ai-background: #f5f1ff;
+  --ai-border: #e8dfff;
+
+  --shadow-card: 0 2px 12px rgba(32, 36, 58, 0.04);
+  --shadow-dropdown: 0 8px 28px rgba(32, 36, 58, 0.09);
+
+  --radius-card: 16px;
+  --radius-control: 12px;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-light: var(--primary-light);
+
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  --color-ai-primary: var(--ai-primary);
+  --color-ai-background: var(--ai-background);
+  --color-ai-border: var(--ai-border);
+
+  --font-sans: var(--font-primary);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  margin: 0;
+  min-height: 100vh;
+
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+  font-family: var(--font-primary);
+  font-size: 14px;
+  line-height: 1.8;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+input,
+textarea {
+  min-width: 0;
+}
+
+::selection {
+  background: var(--primary-light);
+  color: var(--primary);
 }

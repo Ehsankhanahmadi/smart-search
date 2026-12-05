@@ -11,8 +11,10 @@
 /coverage
 
 # next.js
+.next
 /.next/
 /out/
+AGENTS.md
 
 # production
 /build
