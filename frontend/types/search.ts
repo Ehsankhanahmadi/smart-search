@@ -50,29 +50,29 @@ export type FilterType = "hard" | "soft";
 
 export interface SearchFilter<T = string | number> {
   value: T;
-  type: FilterType;
-  priority: number;
+  type?: FilterType;
+  priority?: number;
 }
 
 export interface SearchFilters {
-  brand?: SearchFilter<string>;
-  model?: SearchFilter<string>;
-  year_min?: SearchFilter<number>;
-  year_max?: SearchFilter<number>;
-  max_price?: SearchFilter<number>;
-  max_mileage_km?: SearchFilter<number>;
-  condition?: SearchFilter<CarCondition>;
-  body_type?: SearchFilter<BodyType>;
-  fuel_type?: SearchFilter<FuelType>;
-  transmission?: SearchFilter<Transmission>;
-  color?: SearchFilter<CarColor>;
-  paint_condition?: SearchFilter<PaintCondition>;
-  technical_condition?: SearchFilter<TechnicalCondition>;
-  engine_condition?: SearchFilter<EngineCondition>;
-  gearbox_condition?: SearchFilter<GearboxCondition>;
-  chassis_condition?: SearchFilter<ChassisCondition>;
-  body_condition?: SearchFilter<BodyCondition>;
-  inspection_status?: SearchFilter<InspectionStatus>;
+  brand?: SearchFilter<string> | null;
+  model?: SearchFilter<string> | null;
+  year_min?: SearchFilter<number> | null;
+  year_max?: SearchFilter<number> | null;
+  max_price?: SearchFilter<number> | null;
+  max_mileage_km?: SearchFilter<number> | null;
+  condition?: SearchFilter<CarCondition> | null;
+  body_type?: SearchFilter<BodyType> | null;
+  fuel_type?: SearchFilter<FuelType> | null;
+  transmission?: SearchFilter<Transmission> | null;
+  color?: SearchFilter<CarColor> | null;
+  paint_condition?: SearchFilter<PaintCondition> | null;
+  technical_condition?: SearchFilter<TechnicalCondition> | null;
+  engine_condition?: SearchFilter<EngineCondition> | null;
+  gearbox_condition?: SearchFilter<GearboxCondition> | null;
+  chassis_condition?: SearchFilter<ChassisCondition> | null;
+  body_condition?: SearchFilter<BodyCondition> | null;
+  inspection_status?: SearchFilter<InspectionStatus> | null;
 }
 
 export interface ParsedSearch {

@@ -4,15 +4,10 @@ interface SearchHeroProps {
   query: string;
   onQueryChange: (value: string) => void;
   onSearch: () => void;
+  isLoading: boolean;
 }
 
-// const examples = [
-//   "پژو ۲۰۷ اتوماتیک تا ۸۰۰ میلیون",
-//   "سمند سورن بدون رنگ و کم‌کارکرد",
-//   "شاسی‌بلند خانوادگی تا ۲ میلیارد",
-// ];
-
-export default function SearchHero({query,onQueryChange,onSearch}: SearchHeroProps) {
+export default function SearchHero({query,onQueryChange,onSearch,isLoading}: SearchHeroProps) {
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!query.trim()) return;
@@ -40,12 +35,8 @@ export default function SearchHero({query,onQueryChange,onSearch}: SearchHeroPro
               جستجوی خودت رو به زبان طبیعی بنویس مثلاً :
               پژو ۲۰۷ اتوماتیک تا ۸۰۰ میلیون
             </p>
-            <button type="submit" disabled={!query.trim()} className="flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50">
-              <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="11" cy="11" r="7" />
-                <path d="m20 20-4-4" />
-              </svg>
-              جستجوی خودرو
+            <button type="submit" disabled={!query.trim() || isLoading} className="flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50">
+              {isLoading ? "در حال پردازش..." : "جستجوی خودرو"}
             </button>
           </div>
         </div>
