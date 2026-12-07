@@ -8,7 +8,7 @@ from app.services.prompts import build_search_prompt
 async def process_search_query(query: str) -> FrontendSearchFilters:
     prompt = build_search_prompt(query)
     response = await create_chat_completion(messages=[{"role": "user","content": prompt,}],temperature=0.1,)
-    content = response.choices[0].message.content
+    content = response["choices"][0]["message"]["content"]
     if not content:
         raise ValueError("AI returned an empty response.")
     extracted_filters = ExtractedSearchFilters.model_validate_json(content)

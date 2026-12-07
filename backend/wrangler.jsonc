@@ -3,6 +3,11 @@
   "main": "src/worker.py",
   "compatibility_date": "2026-12-07",
   "compatibility_flags": ["python_workers"],
+  "vars": {
+  "AI_BASE_URL": "https://api.gapgpt.ir/v1",
+  "AI_MODEL": "gapgpt-deepseek-v4.1-flash",
+  "AI_TIMEOUT_SECONDS": "60"
+  },
   "observability": {
     "enabled": true
   },
