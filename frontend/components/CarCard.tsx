@@ -25,7 +25,7 @@ export default function CarCard({ car }: CarCardProps) {
   return (
     <article className="group m-2 overflow-hidden rounded-2xl border border-border bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/20 hover:shadow-[0_12px_30px_rgba(32,36,58,0.09)]">
       <div className="relative aspect-[16/10] overflow-hidden bg-surface-secondary">
-        <img src={car.image} alt={`${car.brand} ${car.model} ${car.trim}`} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"/>
+        <img src={`${process.env.NODE_ENV === "production" ? "/smart-search" : ""}${car.image}`} alt={`${car.brand} ${car.model} ${car.trim}`} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"/>
 
         <span className="absolute right-3 top-3 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-bold text-foreground shadow-sm">
           {conditionLabels[car.condition] ?? car.condition}
