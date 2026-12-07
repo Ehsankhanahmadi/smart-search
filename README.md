@@ -6,6 +6,13 @@ Instead of navigating through multiple filters, users can describe the vehicle t
 
 The project demonstrates how AI-powered search, reusable recommendation algorithms, and thoughtful user experience design can work together to improve product discovery.
 
+## Live Demo
+
+- **Frontend:** https://ehsankhanahmadi.github.io/smart-search/
+- **Backend API:** https://autofind-api.ehsankhanahmadi-web.workers.dev
+- **API Documentation:** https://autofind-api.ehsankhanahmadi-web.workers.dev/docs
+- **Health Check:** https://autofind-api.ehsankhanahmadi-web.workers.dev/health
+
 ## Key Features
 
 ### 1. Natural Language Search
@@ -98,18 +105,22 @@ Search Results and Recommendations
 
 The frontend is responsible for the user interface, local vehicle dataset, applying search filters, and generating recommendations.
 
+The application is configured for static export and deployed to GitHub Pages.
+
 ### Backend
 
 - Python
 - FastAPI
 - Pydantic
-- OpenAI Python SDK
-- GapGPT API
 - Cloudflare Python Workers
+- Cloudflare Workers native Fetch API
+- GapGPT API
 - PyWrangler
 - uv
 
 The backend handles natural-language interpretation, filter extraction, normalization, validation, and response formatting.
+
+AI requests are sent through Cloudflare's native Fetch API to avoid relying on Python SSL support in the Pyodide runtime.
 
 ### Data
 
@@ -131,21 +142,26 @@ smart-search/
 │   │   └── algorithms/
 │   ├── public/
 │   │   └── data/
-│   └── types/
+│   ├── types/
+│   ├── next.config.ts
+│   └── package.json
 │
 ├── backend/
-│   ├── app/
-│   │   ├── core/
-│   │   ├── routes/
-│   │   ├── schemas/
-│   │   ├── services/
-│   │   └── tests/
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── core/
+│   │   │   ├── routes/
+│   │   │   ├── schemas/
+│   │   │   └── services/
+│   │   └── worker.py
 │   ├── pyproject.toml
 │   ├── uv.lock
-│   ├── pylock.toml
-│   ├── worker.py
 │   ├── wrangler.jsonc
 │   └── .env.example
+│
+├── .github/
+│   └── workflows/
+│       └── deploy-frontend.yml
 │
 ├── LICENSE
 └── README.md
@@ -158,7 +174,7 @@ smart-search/
 - Node.js and npm
 - Python 3.12 or later
 - [uv](https://docs.astral.sh/uv/)
-- A Cloudflare account for deployment
+- A Cloudflare account for backend deployment
 - A GapGPT API key and a supported model
 
 ### 1. Clone the Repository
@@ -170,13 +186,13 @@ cd smart-search
 
 ### 2. Configure and Run the Backend Locally
 
-Go to the backend directory:
+Navigate to the backend directory:
 
 ```bash
 cd backend
 ```
 
-Install the project dependencies:
+Install dependencies:
 
 ```bash
 uv sync --group dev
@@ -191,7 +207,7 @@ AI_MODEL=your_model_id
 AI_TIMEOUT_SECONDS=60
 ```
 
-Run the backend locally using PyWrangler:
+Run the backend locally:
 
 ```bash
 uv run pywrangler dev
@@ -229,6 +245,12 @@ Install dependencies:
 npm install
 ```
 
+Create or update `.env.local`:
+
+```env
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8787
+```
+
 Start the development server:
 
 ```bash
@@ -241,13 +263,47 @@ The frontend will be available at:
 http://localhost:3000
 ```
 
-Make sure the frontend API configuration points to the local backend at `http://localhost:8787`.
+For local development, make sure the backend is running and the frontend API configuration points to the local backend.
 
-## Deploying the Backend to Cloudflare
+## Deployment
+
+### Frontend — GitHub Pages
+
+The frontend uses Next.js static export:
+
+```typescript
+output: "export"
+```
+
+It is configured with the repository base path:
+
+```text
+/smart-search
+```
+
+The production build is generated in the `frontend/out` directory.
+
+GitHub Actions automatically builds and deploys the frontend to GitHub Pages when changes are pushed to the `main` branch under `frontend/` or the deployment workflow.
+
+To enable deployment:
+
+1. Open the repository settings on GitHub.
+2. Navigate to **Settings → Pages**.
+3. Set the deployment source to **GitHub Actions**.
+
+The workflow also supports manual execution through the GitHub Actions interface.
+
+The production API URL is supplied during the GitHub Actions build:
+
+```text
+https://autofind-api.ehsankhanahmadi-web.workers.dev
+```
+
+### Backend — Cloudflare Workers
 
 The backend is configured as a Cloudflare Python Worker using PyWrangler.
 
-### 1. Authenticate with Cloudflare
+#### 1. Authenticate with Cloudflare
 
 From the backend directory:
 
@@ -257,48 +313,51 @@ uv run pywrangler login
 
 Follow the browser instructions to authorize Wrangler.
 
-### 2. Deploy the Worker
+#### 2. Configure Production Environment Variables
+
+The following non-sensitive variables are configured in `wrangler.jsonc`:
+
+- `AI_BASE_URL`
+- `AI_MODEL`
+- `AI_TIMEOUT_SECONDS`
+
+The API key must be configured separately as a Cloudflare Secret.
+
+Run:
+
+```bash
+uv run pywrangler secret put AI_API_KEY
+```
+
+Enter the API key when prompted.
+
+Never commit API keys or other credentials to the repository.
+
+#### 3. Deploy the Worker
 
 ```bash
 uv run pywrangler deploy
 ```
 
-The deployment command bundles the Python application and its supported dependencies and publishes the Worker to Cloudflare.
-
 After deployment, Wrangler displays the public Worker URL.
 
-### 3. Configure Production Secrets
+#### 4. Verify the Deployment
 
-Local `.env` values are used for local development. Production credentials must be configured separately in Cloudflare.
-
-Run the following commands from the backend directory:
-
-```bash
-uv run pywrangler secret put AI_API_KEY
-uv run pywrangler secret put AI_BASE_URL
-uv run pywrangler secret put AI_MODEL
-uv run pywrangler secret put AI_TIMEOUT_SECONDS
-```
-
-Enter each value when prompted. Secret values should never be committed to the repository.
-
-### 4. Verify the Deployment
-
-Replace the example URL with the actual Worker URL provided by Wrangler:
+Health check:
 
 ```text
-https://autofind-api.<your-subdomain>.workers.dev/health
+https://autofind-api.ehsankhanahmadi-web.workers.dev/health
 ```
 
-Open the API documentation at:
+API documentation:
 
 ```text
-https://autofind-api.<your-subdomain>.workers.dev/docs
+https://autofind-api.ehsankhanahmadi-web.workers.dev/docs
 ```
 
 ## API
 
-### Search
+### Natural Language Search
 
 **Endpoint:**
 
