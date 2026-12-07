@@ -15,7 +15,8 @@ async def create_chat_completion(messages: list[Any],temperature: float = 0.2,) 
         url = f"{settings.AI_BASE_URL.rstrip('/')}/chat/completions"
         headers = {"Authorization": f"Bearer {settings.AI_API_KEY}","Content-Type": "application/json",}
         payload = {"model": settings.AI_MODEL,"messages": messages,"temperature": temperature,}
-        response = await fetch(url,{"method": "POST","headers": headers,"body": json.dumps(payload, ensure_ascii=False),},)
+        # response = await fetch(url,{"method": "POST","headers": headers,"body": json.dumps(payload, ensure_ascii=False),},)
+        response = await fetch(url,method="POST",headers=headers,body=json.dumps(payload, ensure_ascii=False),)
         if not response.ok:
             error_text = await response.text()
             raise RuntimeError(f"AI API returned HTTP {response.status}: {error_text}")
