@@ -1,24 +1,10 @@
 # AutoFind — AI-Powered Smart Car Search
 
-AutoFind is an AI-powered car discovery experience designed to make vehicle search more natural, intelligent, and user-friendly.
+AutoFind is an AI-powered car discovery experience that makes vehicle search more natural, intelligent, and user-friendly.
 
-Instead of forcing users to navigate through multiple filters, AutoFind allows them to describe the car they are looking for in natural language. The system interprets their request, extracts structured search criteria, and transforms those criteria into an interactive car discovery experience.
+Instead of navigating through multiple filters, users can describe the vehicle they want in natural language. AutoFind interprets the request, extracts structured search criteria, and turns them into an interactive car discovery experience.
 
-**AutoFind is not just a basic search application. It is a product-focused demonstration of how AI, search algorithms, and thoughtful user experience design can work together to improve the way people discover products.**
-
-## The Idea Behind the Product
-
-Traditional car marketplaces often require users to understand and manually configure multiple filters before finding relevant vehicles.
-
-AutoFind approaches this problem differently:
-
-- Users describe their needs in natural language.
-- AI interprets the request and extracts relevant vehicle attributes.
-- The extracted criteria are converted into structured filters.
-- Users can see and modify the extracted filters directly.
-- Matching vehicles and intelligent recommendations are presented based on the selected criteria.
-
-The goal is to reduce search friction while keeping the experience transparent and controllable.
+The project demonstrates how AI-powered search, reusable recommendation algorithms, and thoughtful user experience design can work together to improve product discovery.
 
 ## Key Features
 
@@ -26,61 +12,46 @@ The goal is to reduce search friction while keeping the experience transparent a
 
 Users can describe their desired vehicle using everyday language.
 
-For example:
+Example:
 
-> I'm looking for a black automatic JAC S5, with a maximum budget of 2 billion Tomans and less than 50,000 km mileage.
+> I'm looking for a white Peugeot 207, zero mileage, with a reasonable price.
 
-The AI-powered backend interprets the request and extracts the relevant search criteria.
+The AI-powered backend interprets the request and extracts structured vehicle filters.
 
 ### 2. AI-Powered Filter Extraction
 
-The backend uses an OpenAI-compatible API to interpret natural language and convert it into structured vehicle filters.
+The backend uses an OpenAI-compatible API through GapGPT to understand natural-language queries and convert them into structured search criteria.
 
 Extracted attributes include:
 
-- Brand and model
+- Vehicle brand and model
 - Price and mileage limits
 - Production year
 - Transmission and fuel type
 - Vehicle color and body type
 - Paint and technical condition
 
-The AI is responsible for understanding the user's request, while the actual vehicle filtering is handled by the frontend.
-
 ### 3. Interactive Search Filters
 
-Extracted filters are automatically reflected in the sidebar.
+Extracted filters are reflected in the frontend, where users can inspect, modify, or remove individual criteria.
 
-Users can inspect, modify, or remove individual filters at any time.
-
-This keeps AI-assisted search transparent and gives users control over their search experience.
+Manual filters and AI-extracted filters work together, keeping the search experience transparent and controllable.
 
 ### 4. Smart Vehicle Recommendations
 
-Beyond displaying directly matching vehicles, AutoFind includes a recommendation system designed to discover relevant alternatives.
+AutoFind goes beyond exact matches by identifying relevant alternatives through reusable recommendation algorithms.
 
 Recommendations are organized into three levels:
 
-- **Gold:** Strongest matches
+- **Gold:** Strongest alternatives
 - **Silver:** Relevant alternatives
 - **Bronze:** Additional recommendations
 
-The recommendation algorithms consider vehicle attributes and similarity criteria to provide more useful alternatives instead of simply displaying unrelated vehicles.
+The recommendation system considers attributes such as vehicle model, price, production year, mileage, and color to find meaningful alternatives.
 
-### 5. Product-Focused User Experience
+### 5. Persian RTL User Interface
 
-The interface is designed around the user's search journey.
-
-Rather than treating AI as a separate feature, AutoFind integrates it directly into the product experience:
-
-- Natural language search as the primary entry point
-- Visible AI processing feedback
-- Automatically populated filters
-- Direct access to matching vehicles
-- Clearly separated recommendation groups
-- Manual control over search criteria
-
-The objective is to make the technology useful to the user, rather than making the user adapt to the technology.
+The frontend is designed for a Persian-speaking audience, with a right-to-left layout and an interface focused on a straightforward vehicle-search experience.
 
 ## Architecture
 
@@ -92,9 +63,12 @@ User
  v
 Next.js Frontend
  |
- | Natural Language Search
+ | Natural-language search request
  v
-FastAPI Backend
+Cloudflare Python Worker
+ |
+ v
+FastAPI Application
  |
  v
 AI Service (GapGPT)
@@ -105,7 +79,7 @@ Structured Search Filters
  v
 Next.js Frontend
  |
- +--> Interactive Filter Sidebar
+ +--> Interactive Filters
  |
  +--> Vehicle Filtering
  |
@@ -122,7 +96,7 @@ Search Results and Recommendations
 - TypeScript
 - Tailwind CSS
 
-The frontend is responsible for the user interface, local vehicle data, applying filters, and generating recommendations.
+The frontend is responsible for the user interface, local vehicle dataset, applying search filters, and generating recommendations.
 
 ### Backend
 
@@ -131,14 +105,17 @@ The frontend is responsible for the user interface, local vehicle data, applying
 - Pydantic
 - OpenAI Python SDK
 - GapGPT API
+- Cloudflare Python Workers
+- PyWrangler
+- uv
 
-The backend handles natural language interpretation, filter extraction, normalization, validation, and response formatting.
+The backend handles natural-language interpretation, filter extraction, normalization, validation, and response formatting.
 
 ### Data
 
 The demo currently uses a local JSON dataset containing vehicle information.
 
-This keeps the demonstration lightweight and allows the search and recommendation experience to be tested without requiring a production database.
+This keeps the demonstration lightweight and allows vehicle filtering and recommendations to run without requiring a production database.
 
 ## Project Structure
 
@@ -154,7 +131,6 @@ smart-search/
 │   │   └── algorithms/
 │   ├── public/
 │   │   └── data/
-│   │   └── images/
 │   └── types/
 │
 ├── backend/
@@ -162,8 +138,13 @@ smart-search/
 │   │   ├── core/
 │   │   ├── routes/
 │   │   ├── schemas/
-│   │   └── services/
-│   ├── requirements.txt
+│   │   ├── services/
+│   │   └── tests/
+│   ├── pyproject.toml
+│   ├── uv.lock
+│   ├── pylock.toml
+│   ├── worker.py
+│   ├── wrangler.jsonc
 │   └── .env.example
 │
 ├── LICENSE
@@ -175,35 +156,30 @@ smart-search/
 ### Prerequisites
 
 - Node.js and npm
-- Python 3.11+
+- Python 3.12 or later
+- [uv](https://docs.astral.sh/uv/)
+- A Cloudflare account for deployment
 - A GapGPT API key and a supported model
 
 ### 1. Clone the Repository
 
 ```bash
-git clone <https://github.com/Ehsankhanahmadi/smart-search>
+git clone https://github.com/EhsanKhanahmadi/smart-search.git
 cd smart-search
 ```
 
-### 2. Configure the Backend
+### 2. Configure and Run the Backend Locally
+
+Go to the backend directory:
 
 ```bash
 cd backend
-python -m venv .venv
 ```
 
-Activate the virtual environment.
-
-Windows PowerShell:
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-Install dependencies:
+Install the project dependencies:
 
 ```bash
-pip install -r requirements.txt
+uv sync --group dev
 ```
 
 Create a `.env` file based on `.env.example` and configure your AI provider credentials:
@@ -215,37 +191,42 @@ AI_MODEL=your_model_id
 AI_TIMEOUT_SECONDS=60
 ```
 
-Start the backend:
+Run the backend locally using PyWrangler:
 
 ```bash
-uvicorn app.main:app --reload
+uv run pywrangler dev
 ```
 
-The API will be available at:
+The local API will be available at:
 
 ```text
-http://127.0.0.1:8000
+http://localhost:8787
 ```
 
 API documentation:
 
 ```text
-http://127.0.0.1:8000/docs
+http://localhost:8787/docs
 ```
 
-### 3. Configure the Frontend
+Health check:
 
-Open a separate terminal:
+```text
+http://localhost:8787/health
+```
+
+### 3. Run the Frontend Locally
+
+Open another terminal and navigate to the frontend directory:
 
 ```bash
 cd frontend
-npm install
 ```
 
-Create a `.env.local` file in the frontend directory:
+Install dependencies:
 
-```env
-NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:8000
+```bash
+npm install
 ```
 
 Start the development server:
@@ -254,41 +235,87 @@ Start the development server:
 npm run dev
 ```
 
-Open:
+The frontend will be available at:
 
 ```text
 http://localhost:3000
 ```
 
-## Design Philosophy
+Make sure the frontend API configuration points to the local backend at `http://localhost:8787`.
 
-AutoFind was built with a product-oriented approach.
+## Deploying the Backend to Cloudflare
 
-The focus was not only on implementing an AI API or building a functional search page. The project explores how an intelligent backend can improve a real user-facing product.
+The backend is configured as a Cloudflare Python Worker using PyWrangler.
 
-Some of the main design considerations include:
+### 1. Authenticate with Cloudflare
 
-- Reducing the number of manual steps required to search.
-- Converting unstructured user intent into structured data.
-- Keeping AI-generated filters visible and editable.
-- Separating exact matches from alternative recommendations.
-- Using dedicated algorithms to improve recommendation relevance.
-- Maintaining a clear separation between AI interpretation and deterministic search logic.
+From the backend directory:
 
-This approach makes the product easier to understand, test, and extend.
+```bash
+uv run pywrangler login
+```
 
-## Project Status
+Follow the browser instructions to authorize Wrangler.
 
-AutoFind is currently a functional demonstration project.
+### 2. Deploy the Worker
 
-It showcases an end-to-end natural language search workflow, AI-based filter extraction, interactive filtering, and algorithmic vehicle recommendations using a sample dataset.
+```bash
+uv run pywrangler deploy
+```
 
-It is not intended to represent a production-ready marketplace or a live inventory platform.
+The deployment command bundles the Python application and its supported dependencies and publishes the Worker to Cloudflare.
+
+After deployment, Wrangler displays the public Worker URL.
+
+### 3. Configure Production Secrets
+
+Local `.env` values are used for local development. Production credentials must be configured separately in Cloudflare.
+
+Run the following commands from the backend directory:
+
+```bash
+uv run pywrangler secret put AI_API_KEY
+uv run pywrangler secret put AI_BASE_URL
+uv run pywrangler secret put AI_MODEL
+uv run pywrangler secret put AI_TIMEOUT_SECONDS
+```
+
+Enter each value when prompted. Secret values should never be committed to the repository.
+
+### 4. Verify the Deployment
+
+Replace the example URL with the actual Worker URL provided by Wrangler:
+
+```text
+https://autofind-api.<your-subdomain>.workers.dev/health
+```
+
+Open the API documentation at:
+
+```text
+https://autofind-api.<your-subdomain>.workers.dev/docs
+```
+
+## API
+
+### Search
+
+**Endpoint:**
+
+```http
+POST /api/search
+```
+
+**Example request:**
+
+```json
+{
+  "query": "207 سفید صفر کیلومتر میخوام"
+}
+```
+
+The API interprets the natural-language query and returns structured search filters that the frontend can use to display matching vehicles and recommendations.
 
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
-
----
-
-**Built with a focus on AI integration, search relevance, and better product experiences.**

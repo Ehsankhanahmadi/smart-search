@@ -228,3 +228,13 @@ thumb
 sketch
 
 # End of https://www.toptal.com/developers/gitignore/api/python,react,nextjs
+
+# Cloudflare Python Workers
+backend/.venv-workers/
+backend/python_modules/
+backend/.wrangler/
+backend/node_modules/
+
+# Backend local environment
+backend/.env
+backend/requirements.txt.backup
