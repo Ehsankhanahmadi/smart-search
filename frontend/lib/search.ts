@@ -2,7 +2,7 @@ import type { Car } from "@/types/search";
 
 
 
-const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
+const basePath = process.env.NODE_ENV === "production" ? "/smart-search" : "";
 const CARS_DATA_URL = `${basePath}/data/cars.json`;
 
 export async function fetchCars(): Promise<Car[]> {
