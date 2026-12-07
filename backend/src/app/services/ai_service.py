@@ -1,6 +1,9 @@
+import logging
 from functools import lru_cache
 from typing import Any
 from app.core.config import get_settings
+
+logger = logging.getLogger(__name__)
 
 
 
@@ -12,7 +15,15 @@ def get_ai_client() -> Any:
 
 
 async def create_chat_completion(messages: list[Any],temperature: float = 0.2) -> Any:
-    settings = get_settings()
-    client = get_ai_client()
-    response = await client.chat.completions.create(model=settings.AI_MODEL,messages=messages,temperature=temperature)
-    return response
+    logger.info("Starting AI completion request")
+    try:
+        settings = get_settings()
+        logger.info("AI settings loaded successfully")
+        client = get_ai_client()
+        logger.info("AI client initialized successfully")
+        response = await client.chat.completions.create(model=settings.AI_MODEL,messages=messages,temperature=temperature,)
+        logger.info("AI completion request succeeded")
+        return response
+    except Exception:
+        logger.exception("AI completion request failed")
+        raise
