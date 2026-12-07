@@ -1,6 +1,7 @@
+import json
 import logging
 from typing import Any
-import httpx
+from workers import fetch
 from app.core.config import get_settings
 
 logger = logging.getLogger(__name__)
@@ -14,11 +15,13 @@ async def create_chat_completion(messages: list[Any],temperature: float = 0.2,) 
         url = f"{settings.AI_BASE_URL.rstrip('/')}/chat/completions"
         headers = {"Authorization": f"Bearer {settings.AI_API_KEY}","Content-Type": "application/json",}
         payload = {"model": settings.AI_MODEL,"messages": messages,"temperature": temperature,}
-        async with httpx.AsyncClient(timeout=settings.AI_TIMEOUT_SECONDS,) as client:
-            response = await client.post(url,headers=headers,json=payload,)
-            response.raise_for_status()
+        response = await fetch(url,{"method": "POST","headers": headers,"body": json.dumps(payload, ensure_ascii=False),},)
+        if not response.ok:
+            error_text = await response.text()
+            raise RuntimeError(f"AI API returned HTTP {response.status}: {error_text}")
+        result = await response.json()
         logger.info("AI completion request succeeded")
-        return response.json()
+        return result
     except Exception:
         logger.exception("AI completion request failed")
         raise
