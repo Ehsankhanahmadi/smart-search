@@ -8,7 +8,7 @@ app = FastAPI(title="AutoFind API",description="AI-powered car search API",versi
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000",],
+    allow_origins=["http://localhost:3000","https://ehsankhanahmadi.github.io"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
